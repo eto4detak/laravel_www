@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ContactRequest;
+use App\Mail\ContactMail;
 use App\Models\Message;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class BasicController extends Controller
 {
@@ -38,6 +40,8 @@ class BasicController extends Controller
         $message->subject = $request->input('subject');
         $message->text = $request->input('message');
         $message->save();
+
+        Mail::to('niclokitor@gmail.com')->send(new ContactMail($message));
 
         return redirect()->route('home');
     }
