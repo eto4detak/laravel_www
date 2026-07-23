@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BasicController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Route;
@@ -27,3 +28,11 @@ Route::get('/posts/{id}', [PostController::class, 'show'])->name('posts.one');
 Route::get('/posts/{id}/edit', [PostController::class, 'edit'])->name('posts.one.edit');
 Route::get('/posts/{id}/delete', [PostController::class, 'delete'])->name('posts.one.delete');
 Route::post('/posts/{id}/edit', [PostController::class, 'update'])->name('posts.edit');
+
+
+Route::get('/comments/autocreate', [CommentController::class, 'autocreate'])->name('comments.autocreate');
+Route::get('/comments', [CommentController::class, 'index'])->name('comments');
+Route::get('/comments/{id}/delete', [CommentController::class, 'delete'])->name('comments.one.delete');
+Route::get('/comments/{id}/restore', [CommentController::class, 'restore'])->name('comments.one.restore');
+Route::get('/comments/first_or_create', [CommentController::class, 'firstOrCreate'])->name('comments.one.firstorcreate');
+Route::get('/comments/update_or_create', [CommentController::class, 'updateOrCreate'])->name('comments.one.opdateorcreate');

@@ -17,6 +17,7 @@
                     <li><a href="{{ route('about') }}">О нас</a></li>
                     <li><a href="{{ route('contact') }}">Контакты</a></li>
                     <li><a href="{{ route('posts') }}">Посты</a></li>
+                    <li><a href="{{ route('comments') }}">Комментарии</a></li>
                 </ul>
             </nav>
         </div>
