@@ -1,4 +1,4 @@
-@extends('layouts.maine')
+@extends('layouts.maine_bootstrap')
 
 @section('header-title')
 Главная страница

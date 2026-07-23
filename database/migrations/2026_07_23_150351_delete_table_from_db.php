@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::dropIfExists('comments');
+        // Schema::dropIfExists('comments');
     }
 
     /**
@@ -19,16 +19,16 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::create('comments', function (Blueprint $table) {
-            $table->id();
-            $table->string('title');
-            $table->string('post_content');
-            $table->string('image')->nullable();
-            $table->unsignedBigInteger('likes')->nullable();
-            $table->boolean('is_publisher')->default(1);
-            $table->timestamps();
+        // Schema::create('comments', function (Blueprint $table) {
+        //     $table->id();
+        //     $table->string('title');
+        //     $table->string('post_content');
+        //     $table->string('image')->nullable();
+        //     $table->unsignedBigInteger('likes')->nullable();
+        //     $table->boolean('is_publisher')->default(1);
+        //     $table->timestamps();
 
-            $table->softDeletes();
-        });
+        //     $table->softDeletes();
+        // });
     }
 };
