@@ -7,26 +7,13 @@ use App\Http\Requests\Post\StoreRequest;
 use App\Models\Post;
 use App\Models\PostTag;
 
-class StoreController extends Controller
+class StoreController extends BaseController
 {
     public function __invoke(StoreRequest $request)
     {
        $data = $request->validated();
-        //dd($data);
-        $post = new Post();
-        $post->title = $data['title'];
-        $post->anons = $data['anons'];
-        $post->text = $data['text'];
-        $post->category_id = $data['category_id'];
-        $post->save();
-        
-        //связь многие ко многим посты и тэги
-        foreach ($data['tags'] as $tag) {
-            $postTag = PostTag::firstOrCreate(
-                ['post_id' => $post->id, 'tag_id' => $tag], // По каким полям искать
-            );
-        }
-        
+
+       $this->service->store($data);
 
         return redirect('posts');
     }

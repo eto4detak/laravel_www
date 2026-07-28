@@ -6,6 +6,8 @@ use App\Http\Controllers\Post\CreateController;
 use App\Http\Controllers\Post\DeleteController;
 use App\Http\Controllers\Post\EditController;
 use App\Http\Controllers\Post\IndexController;
+use App\Http\Controllers\Admin\Post\IndexController as AdminIndexController;
+//use App\Http\Controllers\Admin\Post\IndexController;
 use App\Http\Controllers\Post\ShowController;
 use App\Http\Controllers\Post\StoreController;
 use App\Http\Controllers\Post\UpdateController;
@@ -43,6 +45,17 @@ Route::group(['namespace' => 'App\Http\Controllers\Post'], function(){
      Route::get('/posts/{id}/edit', EditController::class)->name('posts.one.edit');
      Route::get('/posts/{id}/delete', DeleteController::class)->name('posts.one.delete');
      Route::post('/posts/{id}/edit', UpdateController::class)->name('posts.edit');
+
+});
+
+
+
+
+Route::group(['namespace' => 'App\Http\Controllers\Admin', 'prefix' => 'admin'], function(){
+
+    Route::group(['namespace' => 'Post'], function(){
+        Route::get('/post', AdminIndexController::class)->name('admin.post.index');
+    });
 
 });
 
