@@ -1,4 +1,4 @@
-@extends('layouts.maine')
+@extends('layouts.maine_bootstrap')
 
 @section('header-title')
 Все посты сайта
@@ -14,6 +14,7 @@
 
     @include('includes.aside')
 </div>
+<a class="btn btn-success" href="{{ route('posts.one.create')}}">Add post</a>
 <div class="posts">
     @foreach ($posts as $el)
         <div class="post">

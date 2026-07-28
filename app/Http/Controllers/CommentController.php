@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Comment;
 use Illuminate\Http\Request;
 
@@ -15,6 +16,16 @@ class CommentController extends Controller
         //$posts = Post::where('id', '>', '2')->get();
         //$posts = Post::inRandomorder()->limit(3)->get();
         $comments = Comment::orderBy('id', 'desc')->get();
+
+        // $category = Category::find(1);
+        // $comments = Comment::where('category_id', $category->id)->get();
+
+        // $comments = $category->comments;
+        //  dd($comments);
+
+        // $comment = Comment::find(1);
+        //  dd($comment->category);
+
         return view('comments.index')->with('comments', $comments);
     }
 

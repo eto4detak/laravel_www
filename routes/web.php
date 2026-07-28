@@ -2,6 +2,13 @@
 
 use App\Http\Controllers\BasicController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\Post\CreateController;
+use App\Http\Controllers\Post\DeleteController;
+use App\Http\Controllers\Post\EditController;
+use App\Http\Controllers\Post\IndexController;
+use App\Http\Controllers\Post\ShowController;
+use App\Http\Controllers\Post\StoreController;
+use App\Http\Controllers\Post\UpdateController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Route;
@@ -11,23 +18,35 @@ use Illuminate\Support\Facades\Route;
 // });
 
 Route::get('/', [BasicController::class, 'index'])->name('home');
-
 Route::get('/about', [BasicController::class, 'about'])->name('about');
-
 Route::get('/contact', [BasicController::class, 'contact'])->name('contact');
-
 // Route::post('/contact/123', function () {
 //     //dd(Request::all());
 //     return redirect('/contact')->withInput();
 // })->name('contact.post');
-
 Route::post('/contact', [BasicController::class, 'submit'])->name('contact.post');
 
-Route::get('/posts', [PostController::class, 'index'])->name('posts');
-Route::get('/posts/{id}', [PostController::class, 'show'])->name('posts.one');
-Route::get('/posts/{id}/edit', [PostController::class, 'edit'])->name('posts.one.edit');
-Route::get('/posts/{id}/delete', [PostController::class, 'delete'])->name('posts.one.delete');
-Route::post('/posts/{id}/edit', [PostController::class, 'update'])->name('posts.edit');
+
+
+    // Route::get('/posts', [PostController::class, 'index'])->name('posts');
+    // Route::get('/posts/create', [PostController::class, 'create'])->name('posts.one.create');
+    // Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
+    // Route::get('/posts/{id}', [PostController::class, 'show'])->name('posts.one');
+    // Route::get('/posts/{id}/edit', [PostController::class, 'edit'])->name('posts.one.edit');
+    // Route::get('/posts/{id}/delete', [PostController::class, 'delete'])->name('posts.one.delete');
+    // Route::post('/posts/{id}/edit', [PostController::class, 'update'])->name('posts.edit');
+Route::group(['namespace' => 'App\Http\Controllers\Post'], function(){
+    Route::get('/posts', IndexController::class)->name('posts');
+     Route::get('/posts/create', CreateController::class)->name('posts.one.create');
+     Route::post('/posts', StoreController::class)->name('posts.store');
+     Route::get('/posts/{id}', ShowController::class)->name('posts.one');
+     Route::get('/posts/{id}/edit', EditController::class)->name('posts.one.edit');
+     Route::get('/posts/{id}/delete', DeleteController::class)->name('posts.one.delete');
+     Route::post('/posts/{id}/edit', UpdateController::class)->name('posts.edit');
+
+});
+
+
 
 
 Route::get('/comments/autocreate', [CommentController::class, 'autocreate'])->name('comments.autocreate');

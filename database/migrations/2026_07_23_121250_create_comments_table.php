@@ -21,6 +21,17 @@ return new class extends Migration
             $table->timestamps();
 
             $table->softDeletes();
+
+            //$table->bigInteger('category_id')->nullable();
+            //связь 1 ко многим
+            $table->foreignId('category_id')->nullable()->constrained('categories');
+
+            $table->index('category_id', 'post_category_idx');
+
+            //связь 1 ко многим
+           // $table->foreign('category_id', 'comment_category_fk')->on('categories')->references('id');
+            //$table->foreignId('category_id')->constrained('categories', 'id')->onDelete('cascade');
+           // $table->foreignId('category_id')->constrained('categories');
         });
     }
 
