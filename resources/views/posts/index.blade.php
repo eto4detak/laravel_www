@@ -18,10 +18,11 @@
 <div class="posts">
     @foreach ($posts as $el)
         <div class="post">
-            <h2>{{ $el->title }}</h2>
-            <p>{{ $el->anons }}</p>
+            <h2>{{$el->id}}. {{ $el->title }}</h2>
             <p><a href="{{ route('posts.one', $el->id) }}">Детальнее</a></p>
         </div>
     @endforeach
+
+    <div class="mt-3">{{ $posts->withQueryString()->links() }}</div>
 </div>
 @endsection

@@ -3,30 +3,18 @@
 namespace App\Http\Controllers\Post;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Post\StoreRequest;
+use App\Http\Requests\Post\UpdateRequest;
 use App\Models\Post;
 use Illuminate\Http\Request;
 
-class UpdateController extends Controller
+class UpdateController extends BaseController
 {
-    public function __invoke($id, Request $request)
+    public function __invoke($id, UpdateRequest $request)
     {
-        $data = $request->validate([
-            'title' => 'required|min:2|max:100',
-            'anons' => ['required'],
-            'text' => 'required',
-            'category_id' => '',
-            'tags' => '',
-        ]);
+        $data = $request->validated();
 
-        $post = Post::findOrFail($id);
-        $post->title = $data['title'];
-        $post->anons =  $data['anons'];
-        $post->text =  $data['text'];
-        $post->category_id =  $data['category_id'];
-        $post->save();
-
-        //связь многие ко многим посты и тэги. заменяет тэги на новые
-        $post->tags()->sync($data['tags']);
+        $this->service->update($id, $data);
 
         return redirect()->route('posts.one', $id);
     }
