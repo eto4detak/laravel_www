@@ -1,58 +1,77 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+//laravel
+php composer.phar create-project laravel/laravel blog
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+//список команд
+php artisan list
 
-## About Laravel
+//server
+php artisan serve
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+//generate key
+php artisan key:generate
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+npm install
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+npm run dev
 
-## Learning Laravel
+php artisan make:controller BasicController
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+php artisan make:request ContactRequest
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+//создать модель с файлом миграции
+php artisan make:model Message -m
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+php artisan migrate
 
-## Agentic Development
+//отменить миграцию на 1 действие
+php artisan migrate:rollback --step=1
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+php artisan make:model Post -m
 
-```bash
-composer require laravel/boost --dev
+php artisan make:mail ContactMail
 
-php artisan boost:install
-```
+php artisan make:migration add_column_description_to_comments_table
+php artisan make:migration delete_column_description_to_comments_table
+php artisan make:migration edit_column_content_to_comments_table
+php artisan make:migration change_column_post_content_string_to_comments_table
+php artisan make:migration delete_table_from_db
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
 
-## Contributing
+//подключитть bootstrap
+composer require laravel/ui
+php artisan ui bootstrap
+composer require laravel/ui, php artisan ui bootstrap, npm install и npm run dev
+@vite(['resources/sass/app.scss', 'resources/js/app.js'])
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-## Code of Conduct
+php artisan make:model Category -m
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+//связь многие ко многим
+php artisan make:model Tag -m
+php artisan make:model PostTag -m
 
-## Security Vulnerabilities
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+php artisan make:request Post/StoreRequest
+php artisan make:request Post/UpdateRequest
 
-## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+//сиды фабрики и запалнение тэстовых данных
+//привязать к модели Post
+php artisan make:factory PostFactory -mPost
+php artisan migrate --seed
+php artisan make:factory CategoryFactory
+php artisan make:factory TagFactory
+php artisan migrate:fresh --seed
+
+
+//пагинация
+php artisan vendor:publish --tag=laravel-pagination
+
+
+//login register
+php artisan ui:auth
+php artisan make:migration add_column_role_to_users_table
+php artisan make:middleware AdminPanelMiddleware
+php artisan make:policy AdminPolicy -m User
+
+
