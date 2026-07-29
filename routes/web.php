@@ -7,6 +7,8 @@ use App\Http\Controllers\Post\DeleteController;
 use App\Http\Controllers\Post\EditController;
 use App\Http\Controllers\Post\IndexController;
 use App\Http\Controllers\Admin\Post\IndexController as AdminIndexController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\HomeController;
 //use App\Http\Controllers\Admin\Post\IndexController;
 use App\Http\Controllers\Post\ShowController;
 use App\Http\Controllers\Post\StoreController;
@@ -19,7 +21,20 @@ use Illuminate\Support\Facades\Route;
 //     return "result 1: $id, res2: $name ";
 // });
 
-Route::get('/', [BasicController::class, 'index'])->name('home');
+Route::get('/', [HomeController::class, 'index'])->middleware('auth')->name('home');
+// Маршруты, доступные только для гостей (неавторизованных)
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'showLoginForm']);
+    Route::post('/login', [LoginController::class, 'login']);
+    // другие гостевые роуты...
+});
+
+// Маршрут для выхода (только для авторизованных)
+Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth');
+
+
+
+
 Route::get('/about', [BasicController::class, 'about'])->name('about');
 Route::get('/contact', [BasicController::class, 'contact'])->name('contact');
 // Route::post('/contact/123', function () {
@@ -51,7 +66,7 @@ Route::group(['namespace' => 'App\Http\Controllers\Post'], function(){
 
 
 
-Route::group(['namespace' => 'App\Http\Controllers\Admin', 'prefix' => 'admin'], function(){
+Route::group(['namespace' => 'App\Http\Controllers\Admin', 'prefix' => 'admin', 'middleware' => 'admin'], function(){
 
     Route::group(['namespace' => 'Post'], function(){
         Route::get('/post', AdminIndexController::class)->name('admin.post.index');
@@ -68,3 +83,7 @@ Route::get('/comments/{id}/delete', [CommentController::class, 'delete'])->name(
 Route::get('/comments/{id}/restore', [CommentController::class, 'restore'])->name('comments.one.restore');
 Route::get('/comments/first_or_create', [CommentController::class, 'firstOrCreate'])->name('comments.one.firstorcreate');
 Route::get('/comments/update_or_create', [CommentController::class, 'updateOrCreate'])->name('comments.one.opdateorcreate');
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
